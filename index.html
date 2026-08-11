@@ -1,0 +1,1747 @@
+﻿﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>嘉文的资料</title>
+  <style>
+    #searchProxyFrame { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; }
+    :root {
+      --primary: #5b8eb8;
+      --primary-light: #e8f1f7;
+      --primary-dark: #3d6d94;
+      --accent: #c4a96a;
+      --accent-light: #faf6ed;
+      --bg: #f0f4f8;
+      --card-bg: #fff;
+      --text: #3a4a5c;
+      --text-light: #6b7d8e;
+      --muted: #8a9aa8;
+      --border: #dce4ec;
+      --shadow: 0 2px 12px rgba(91,142,184,0.08);
+      --shadow-hover: 0 6px 20px rgba(91,142,184,0.14);
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ========== Hero 区域 ========== */
+    .hero {
+      background: linear-gradient(135deg, #e8f1f7 0%, #f0f4f8 40%, #faf6ed 100%);
+      padding: 48px 20px 36px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-title {
+      font-size: 42px;
+      font-weight: 700;
+      color: #3d6d94;
+      letter-spacing: 4px;
+      margin-bottom: 6px;
+      text-shadow: 0 1px 2px rgba(61,109,148,0.08);
+    }
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 2px;
+    }
+
+    /* ========== 使用说明区域 ========== */
+    .tips-section {
+      max-width: 1000px;
+      margin: 0 auto 0;
+      padding: 0 20px;
+      position: relative;
+      top: -16px;
+    }
+    .tips-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .tips-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 18px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .tips-header:hover { background: #f8fafb; }
+    .tips-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .tips-header-left .icon { font-size: 15px; }
+    .tips-arrow {
+      font-size: 11px;
+      color: var(--muted);
+      transition: transform 0.25s;
+    }
+    .tips-card.expanded .tips-arrow { transform: rotate(180deg); }
+    .tips-body {
+      display: none;
+      padding: 0 18px 12px;
+      border-top: 1px solid var(--border);
+    }
+    .tips-card.expanded .tips-body { display: block; }
+    .tips-body ul {
+      list-style: none;
+      padding: 0;
+    }
+    .tips-body li {
+      padding: 5px 0;
+      font-size: 13px;
+      color: var(--text-light);
+      line-height: 1.5;
+      border-bottom: 1px dashed #f0f3f6;
+    }
+    .tips-body li:last-child { border-bottom: none; }
+    .tips-body .code {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: "SF Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
+      font-size: 12px;
+      margin: 0 2px;
+    }
+    .tips-body .keyword {
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    /* ========== 搜索头部 ========== */
+    .search-header {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 20px 0;
+    }
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 15px;
+      outline: none;
+      background: var(--card-bg);
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-input::placeholder { color: #bcc8d4; }
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(91,142,184,0.12);
+    }
+    .btn {
+      padding: 10px 16px;
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--text);
+      white-space: nowrap;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn.active:hover { background: var(--primary-dark); color: #fff; }
+
+    .view-toggle {
+      display: flex;
+      gap: 0;
+    }
+    .view-toggle .btn:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+    .view-toggle .btn:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-left: -1px; }
+
+    .back-btn {
+      min-width: 72px;
+      text-align: center;
+      opacity: 1;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .back-btn.hidden { opacity: 0; pointer-events: none; transform: translateX(-8px); }
+
+    /* ========== 主内容区 ========== */
+    .container {
+      padding: 16px 20px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stats {
+      color: var(--text-light);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stats .count {
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-bar .btn {
+      padding: 6px 14px;
+      font-size: 13px;
+      border-radius: 20px;
+    }
+    .sort-select {
+      padding: 6px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--card-bg);
+      outline: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s;
+    }
+    .sort-select:focus { border-color: var(--primary); }
+    .multi-select-btn {
+      padding: 6px 14px;
+      font-size: 13px;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .multi-select-btn:hover { border-color: var(--primary); }
+    .multi-select-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .batch-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 10px 20px;
+      z-index: 100;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 -2px 12px rgba(0,0,0,0.15);
+    }
+    .batch-bar.show { display: flex; }
+    .batch-bar .batch-info { font-size: 14px; }
+    .batch-bar .batch-actions { display: flex; gap: 8px; }
+    .batch-bar .btn-white {
+      padding: 6px 16px;
+      border-radius: 18px;
+      border: 0;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+    .batch-bar .btn-white:hover { background: rgba(255,255,255,0.35); }
+    .batch-bar .btn-white.primary { background: #fff; color: var(--primary-dark); font-weight: 600; }
+    .batch-bar .btn-white.primary:hover { background: #e8f1f7; }
+    .card-check, .list-check {
+      display: none;
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      border: 2px solid rgba(255,255,255,0.8);
+      background: rgba(0,0,0,0.2);
+      z-index: 5;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #fff;
+      transition: all 0.15s;
+    }
+    .multi-select .card-check, .multi-select .list-check { display: flex; }
+    .card-check.checked, .list-check.checked {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .card-check.checked::after, .list-check.checked::after { content: '✓'; }
+    .card { position: relative; }
+    .list-item { position: relative; }
+    .card-check { top: 8px; left: 8px; }
+    .list-check { top: 50%; transform: translateY(-50%); left: 8px; position: absolute; }
+    .multi-select .list-item { padding-left: 40px; }
+    .multi-select .card { cursor: default; }
+    .parent-card { border: 1.5px dashed var(--accent); background: #fefcf7; }
+    .parent-card:hover { border-color: var(--accent); background: #faf6ed; }
+    .parent-item { background: #fefcf7; }
+    .parent-item:hover { background: #faf6ed; }
+    .multi-select .card:hover { transform: none; box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+    .error {
+      background: #fef2f2;
+      color: #b45353;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+      font-size: 14px;
+      white-space: pre-wrap;
+      border: 1px solid #fde0e0;
+    }
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 80px 20px;
+      font-size: 15px;
+    }
+    .empty .empty-icon { font-size: 48px; display: block; margin-bottom: 16px; opacity: 0.5; }
+    .loading {
+      color: var(--muted);
+      text-align: center;
+      padding: 60px;
+      font-size: 14px;
+    }
+    .loading .spinner {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin-bottom: 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ========== 分页加载更多按钮 ========== */
+    .load-more-wrap {
+      text-align: center;
+      padding: 24px 0;
+    }
+    .load-more-btn {
+      padding: 10px 36px;
+      border: 1.5px solid var(--primary);
+      border-radius: 20px;
+      background: var(--card-bg);
+      color: var(--primary-dark);
+      cursor: pointer;
+      font-size: 14px;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .load-more-btn:hover { background: var(--primary-light); }
+    .load-more-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* ========== 下载进度条 ========== */
+    .download-progress {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 150;
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 8px 20px;
+      font-size: 13px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+    }
+    .download-progress.show { display: flex; }
+    .download-progress .dp-bar-outer {
+      flex: 1;
+      height: 6px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .download-progress .dp-bar-inner {
+      height: 100%;
+      width: 0%;
+      background: #fff;
+      border-radius: 3px;
+      transition: width 0.2s;
+    }
+    .download-progress .dp-close {
+      cursor: pointer;
+      opacity: 0.7;
+      font-size: 18px;
+    }
+    .download-progress .dp-close:hover { opacity: 1; }
+
+    /* ========== 网格视图 ========== */
+    .grid-view {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      border: 1px solid transparent;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: #dce4ec;
+    }
+    .thumb {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: #f5f7fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #b0bec5;
+      font-size: 13px;
+      position: relative;
+      overflow: hidden;
+    }
+    .thumb img, .thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb .icon {
+      font-size: 40px;
+    }
+    .thumb .folder-icon {
+      color: var(--accent);
+      font-size: 52px;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.1));
+    }
+    .thumb .ext {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(61,109,148,0.78);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(4px);
+    }
+    .video-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(61,109,148,0.82);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      backdrop-filter: blur(4px);
+    }
+    .card-info { padding: 10px 14px; }
+    .card-title {
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text);
+    }
+    .card-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ========== 列表视图 ========== */
+    .list-view {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .list-item {
+      display: flex;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid #f4f6f8;
+      cursor: pointer;
+      gap: 14px;
+      transition: background 0.1s;
+    }
+    .list-item:last-child { border-bottom: none; }
+    .list-item:hover { background: #f8fafc; }
+    .list-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--primary-light);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 20px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .list-icon .folder {
+      color: var(--accent);
+      font-size: 28px;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));
+    }
+    .list-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .list-body { flex: 1; min-width: 0; }
+    .list-title { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .list-path { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .list-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-shrink: 0;
+      text-align: right;
+      min-width: 150px;
+    }
+    .list-meta span { display: block; }
+
+    /* ========== 灯箱 ========== */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(30,40,55,0.94);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      backdrop-filter: blur(8px);
+    }
+    .lightbox.active { display: flex; }
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 24px;
+      color: #fff;
+      font-size: 34px;
+      cursor: pointer;
+      z-index: 10;
+      line-height: 1;
+      opacity: 0.75;
+      transition: opacity 0.15s;
+    }
+    .lightbox-close:hover { opacity: 1; }
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #fff;
+      font-size: 30px;
+      cursor: pointer;
+      padding: 14px 18px;
+      opacity: 0.6;
+      user-select: none;
+      transition: opacity 0.15s;
+    }
+    .lightbox-nav:hover { opacity: 1; }
+    .lightbox-prev { left: 10px; }
+    .lightbox-next { right: 10px; }
+    .lightbox-content {
+      max-width: 96%;
+      max-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-content img, .lightbox-content video {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 6px;
+      display: block;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .lightbox-caption {
+      margin-top: 14px;
+      color: #d0d8e0;
+      font-size: 14px;
+      text-align: center;
+      max-width: 90%;
+      word-break: break-all;
+    }
+    .lightbox-hint {
+      color: #8899aa;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    /* ========== 右键菜单 ========== */
+    .context-menu {
+      position: fixed;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+      z-index: 300;
+      min-width: 150px;
+      display: none;
+      overflow: hidden;
+    }
+    .context-menu.active { display: block; }
+    .context-menu-item {
+      padding: 10px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--text);
+      transition: background 0.1s;
+    }
+    .context-menu-item:hover { background: var(--primary-light); color: var(--primary-dark); }
+
+    /* ========== 响应式 ========== */
+    @media (max-width: 640px) {
+      .hero { padding: 32px 16px 24px; }
+      .hero-title { font-size: 30px; letter-spacing: 3px; }
+      .grid-view { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+      .search-input { font-size: 16px; }
+      .lightbox-nav { display: none; }
+      .list-meta { display: none; }
+      .tips-section { padding: 0 12px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========== Hero 大标题 ========== -->
+  <div class="hero">
+    <h1 class="hero-title">嘉文的资料</h1>
+    <p class="hero-subtitle">不要催 不要急 去找领导排个期<br>来不及 赶时间 搬个凳子坐旁边</p>
+  </div>
+
+  <!-- ========== 使用说明 ========== -->
+  <div class="tips-section">
+    <div class="tips-card" id="tipsCard">
+      <div class="tips-header" onclick="toggleTips()">
+        <span class="tips-header-left">
+          <span class="icon">📖</span> 使用说明
+        </span>
+        <span class="tips-arrow">▼</span>
+      </div>
+      <div class="tips-body">
+        <ul>
+          <li>
+            <span class="keyword">输入文本</span>直接搜索文件名，如：找工厂航拍就搜<span class="code">工厂</span>或<span class="code">厂</span>或<span class="code">航拍</span>，<span class="keyword">空格</span>代表同时匹配多个关键词，如<span class="code">扬子 指导视频</span>
+          </li>
+          <li>
+            英文 <span class="code">!</span> 代表<span class="keyword">"不要"</span>（排除某个关键词），如 <span class="code">宣传视频 !原素材</span>
+          </li>
+          <li>
+            设定文件日期可以输入：
+            <span class="code">说明书空格dm:2026</span> 或
+            <span class="code">说明书空格dm:202601-202612</span> 或
+            <span class="code">说明书空格dm:20260101-20261231</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 搜索头部 ========== -->
+  <div class="search-header">
+    <div class="search-bar">
+      <button class="btn back-btn hidden" id="backBtn" onclick="goBack()" title="返回上一级">← 返回</button>
+      <input class="search-input" id="searchInput" type="text" placeholder="搜索文件名，例如：.jpg 或 扬子 指导视频" autocomplete="off">
+      <div class="view-toggle">
+        <button class="btn active" data-view="grid" onclick="switchView('grid')">网格</button>
+        <button class="btn" data-view="list" onclick="switchView('list')">列表</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 主内容区 ========== -->
+  <div class="container">
+    <div class="toolbar">
+      <div class="stats" id="stats">输入关键词开始搜索</div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <button class="multi-select-btn" id="multiSelectBtn" onclick="toggleMultiSelect()" title="多选模式">☐ 多选</button>
+        <select class="sort-select" id="sortSelect" onchange="switchSort(this.value)">
+          <option value="name">文件名</option>
+          <option value="date">修改日期</option>
+          <option value="size">大小</option>
+          <option value="path">路径</option>
+        </select>
+        <div class="filter-bar">
+        <button class="btn active" data-filter="all" onclick="switchFilter('all')">全部</button>
+        <button class="btn" data-filter="image" onclick="switchFilter('image')">图片</button>
+        <button class="btn" data-filter="video" onclick="switchFilter('video')">视频</button>
+        <button class="btn" data-filter="folder" onclick="switchFilter('folder')">文件夹</button>
+        <button class="btn" data-filter="file" onclick="switchFilter('file')">文件</button>
+      </div>
+      </div>
+    </div>
+    <div id="errorBox"></div>
+    <div id="results"></div>
+  </div>
+
+  <!-- 下载进度条 -->
+  <div class="download-progress" id="downloadProgress">
+    <span id="dpLabel">准备下载...</span>
+    <div class="dp-bar-outer"><div class="dp-bar-inner" id="dpBar"></div></div>
+    <span id="dpPercent">0%</span>
+    <span class="dp-close" onclick="cancelDownload()">&times;</span>
+  </div>
+
+  <!-- 批量操作栏 -->
+  <div class="batch-bar" id="batchBar">
+    <div class="batch-info" id="batchInfo">已选 0 项</div>
+    <div class="batch-actions">
+      <button class="btn-white" onclick="selectAll()">全选</button>
+      <button class="btn-white" onclick="clearSelection()">取消</button>
+      <button class="btn-white primary" onclick="batchDownload()">下载选中项</button>
+    </div>
+  </div>
+
+  <!-- 灯箱 -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-close">&times;</div>
+    <div class="lightbox-nav lightbox-prev" onclick="prevMedia(event)">&#10094;</div>
+    <div class="lightbox-nav lightbox-next" onclick="nextMedia(event)">&#10095;</div>
+    <div class="lightbox-content" id="lightboxContent"></div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+    <div class="lightbox-hint" id="lightboxHint"></div>
+  </div>
+
+  <!-- 右键菜单 -->
+  <div class="context-menu" id="contextMenu"></div>
+
+  <script>
+    // ========== 使用说明展开/收起 ==========
+    function toggleTips() {
+      document.getElementById('tipsCard').classList.toggle('expanded');
+    }
+
+    const IMAGE_EXTS = new Set(['jpg','jpeg','png','gif','webp','bmp','svg']);
+    const VIDEO_EXTS = new Set(['mp4','webm','mkv','mov','avi']);
+    const IMAGE_PREVIEW_EXTS = new Set(['jpg','jpeg','png','gif','webp','bmp','svg']);
+    const VIDEO_PLAY_EXTS = new Set(['mp4','webm','mov']);
+
+    const els = {
+      input: document.getElementById('searchInput'),
+      stats: document.getElementById('stats'),
+      errorBox: document.getElementById('errorBox'),
+      results: document.getElementById('results'),
+      lightbox: document.getElementById('lightbox'),
+      lightboxContent: document.getElementById('lightboxContent'),
+      lightboxCaption: document.getElementById('lightboxCaption'),
+      lightboxHint: document.getElementById('lightboxHint'),
+      contextMenu: document.getElementById('contextMenu'),
+      backBtn: document.getElementById('backBtn'),
+      multiSelectBtn: document.getElementById('multiSelectBtn'),
+      batchBar: document.getElementById('batchBar'),
+      batchInfo: document.getElementById('batchInfo'),
+      dp: document.getElementById('downloadProgress'),
+      dpLabel: document.getElementById('dpLabel'),
+      dpBar: document.getElementById('dpBar'),
+      dpPercent: document.getElementById('dpPercent'),
+    };
+
+    const historyStack = [];
+
+    // ========== 分页配置 ==========
+    const PAGE_SIZE = 999999;  // 每页显示数量（实际全部显示）
+    let downloadCancelled = false;
+
+    let state = {
+      query: '',
+      view: 'grid',
+      filter: 'all',
+      sort: 'name',
+      multiSelect: false,
+      selected: new Set(),
+      results: [],         // 原始全部结果
+      filteredResults: [], // 筛选后的全部结果
+      filteredMedia: [],
+      lightboxIndex: 0,
+      loading: false,
+      displayCount: 0,     // 当前已渲染的数量（用于分页）
+      currentFolder: null,  // 当前浏览的文件夹路径（path: 搜索模式）
+    };
+
+    function init() {
+      // 从 hash 读取参数（#search=xxx&filter=xxx），避免刷新时被 Everything 服务器拦截
+      const hash = location.hash.replace(/^#/, '');
+      const params = new URLSearchParams(hash);
+      const q = params.get('search') || params.get('q') || '';
+      const f = params.get('filter') || 'all';
+      if (['all','image','video','folder','file'].includes(f)) state.filter = f;
+      if (q) {
+        els.input.value = q;
+        doSearch(q, false);
+      }
+      updateFilterButtons();
+      updateBackButton();
+
+      let timer = null;
+      els.input.addEventListener('input', (e) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          const value = e.target.value.trim();
+          updateUrl(value);
+          doSearch(value, true);
+        }, 250);
+      });
+
+      els.input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          clearTimeout(timer);
+          doSearch(els.input.value.trim(), true);
+        }
+      });
+
+      window.addEventListener('hashchange', () => {
+        const hash = location.hash.replace(/^#/, '');
+        const params = new URLSearchParams(hash);
+        const q = params.get('search') || '';
+        els.input.value = q;
+        doSearch(q, false);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!els.lightbox.classList.contains('active')) return;
+        if (e.key === 'Escape') closeLightbox({ target: { id: 'lightbox' } });
+        if (e.key === 'ArrowLeft') prevMedia(e);
+        if (e.key === 'ArrowRight') nextMedia(e);
+      });
+
+      document.addEventListener('click', () => {
+        els.contextMenu.classList.remove('active');
+      });
+
+      updateBackButton();
+    }
+
+    function updateUrl(q) {
+      const params = new URLSearchParams();
+      if (q) params.set('search', q);
+      if (state.filter && state.filter !== 'all') params.set('filter', state.filter);
+      const hash = params.toString() ? '#' + params.toString() : '';
+      history.pushState(null, '', location.pathname + hash);
+    }
+
+    function switchView(view) {
+      state.view = view;
+      document.querySelectorAll('.view-toggle .btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === view);
+      });
+      render();
+    }
+
+    function switchFilter(filter) {
+      state.filter = filter;
+      state.selected.clear();
+      updateBatchBar();
+      updateFilterButtons();
+      updateUrl(els.input.value.trim());
+      applyFilter();
+      applySort();
+      state.displayCount = 0; // 切换筛选后重置分页
+      render();
+    }
+
+    function switchSort(sort) {
+      state.sort = sort;
+      applySort();
+      render();
+    }
+
+    function toggleMultiSelect() {
+      state.multiSelect = !state.multiSelect;
+      if (!state.multiSelect) {
+        state.selected.clear();
+        updateBatchBar();
+      }
+      els.multiSelectBtn.classList.toggle('active', state.multiSelect);
+      els.multiSelectBtn.textContent = state.multiSelect ? '☑ 多选' : '☐ 多选';
+      els.results.classList.toggle('multi-select', state.multiSelect);
+    }
+
+    function toggleItem(idx, event) {
+      if (event) { event.stopPropagation(); event.preventDefault(); }
+      if (state.selected.has(idx)) {
+        state.selected.delete(idx);
+      } else {
+        state.selected.add(idx);
+      }
+      updateBatchBar();
+      // 更新复选框视觉
+      const cardCheck = document.querySelector(`.card-check[onclick*="toggleItem(${idx}"]`);
+      const listCheck = document.querySelector(`.list-check[onclick*="toggleItem(${idx}"]`);
+      const el = cardCheck || listCheck;
+      if (el) el.classList.toggle('checked', state.selected.has(idx));
+    }
+
+    function selectAll() {
+      state.filteredResults.forEach((_, idx) => state.selected.add(idx));
+      updateBatchBar();
+      document.querySelectorAll('.card-check, .list-check').forEach(el => el.classList.add('checked'));
+    }
+
+    function clearSelection() {
+      state.selected.clear();
+      updateBatchBar();
+      document.querySelectorAll('.card-check, .list-check').forEach(el => el.classList.remove('checked'));
+    }
+
+    function updateBatchBar() {
+      const count = state.selected.size;
+      els.batchInfo.textContent = `已选 ${count} 项`;
+      els.batchBar.classList.toggle('show', count > 0);
+    }
+
+    // ========== 依次下载（替代 ZIP 打包） ==========
+    function batchDownload() {
+      if (!state.selected.size) return;
+      const items = [...state.selected].map(idx => state.filteredResults[idx]).filter(Boolean);
+      startSequentialDownload(items, '批量下载');
+    }
+
+    function downloadFolder(idx) {
+      const r = state.filteredResults[idx];
+      if (!r || r.type !== 'folder') return;
+      // 搜索文件夹内所有文件，然后依次下载
+      els.stats.textContent = '正在获取文件夹内容...';
+      searchFolderFiles(r.fullPath).then(files => {
+        if (!files.length) {
+          alert('文件夹为空或无法访问');
+          els.stats.innerHTML = state.query
+            ? `找到 <span class="count">${state.filteredResults.length}</span> 个结果`
+            : '输入关键词开始搜索';
+          return;
+        }
+        startSequentialDownload(files, r.name);
+      }).catch(e => {
+        alert('获取文件夹内容失败: ' + e.message);
+        els.stats.innerHTML = state.query
+          ? `找到 <span class="count">${state.filteredResults.length}</span> 个结果`
+          : '输入关键词开始搜索';
+      });
+    }
+
+    function startSequentialDownload(items, taskName) {
+      if (!items || !items.length) return;
+      downloadCancelled = false;
+      const total = items.length;
+      let done = 0;
+      let failed = 0;
+
+      // 显示进度条
+      showDownloadProgress(taskName, 0, total);
+
+      function next() {
+        if (downloadCancelled) {
+          hideDownloadProgress();
+          return;
+        }
+        if (done + failed >= total) {
+          hideDownloadProgress();
+          const msg = failed > 0
+            ? `下载完成：成功 ${done} 个，失败 ${failed} 个`
+            : `下载完成：共 ${done} 个文件`;
+          updateBatchBar();
+          return;
+        }
+
+        const item = items[done + failed];
+        // 如果是文件夹，跳过（文件夹本身不下载，只下载文件）
+        if (item.type === 'folder') {
+          done++;
+          updateDownloadProgress(`跳过文件夹: ${item.name}`, done + failed, total);
+          setTimeout(next, 50);
+          return;
+        }
+
+        const name = item.name || item.fullPath || 'unknown';
+        updateDownloadProgress(`正在下载 (${done + 1}/${total}): ${name}`, done + 1, total);
+
+        // 触发浏览器下载
+        try {
+          const a = document.createElement('a');
+          a.href = fileUrl(item.fullPath || item.path);
+          a.download = item.name || 'file';
+          a.target = '_blank';
+          a.style.display = 'none';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          done++;
+        } catch (e) {
+          failed++;
+        }
+
+        // 间隔 500ms 再触发下一个，避免浏览器拦截多个下载
+        setTimeout(next, 500);
+      }
+
+      next();
+    }
+
+    function showDownloadProgress(label, current, total) {
+      els.dp.classList.add('show');
+      els.dpLabel.textContent = `${label}...`;
+      const pct = total > 0 ? Math.round(current / total * 100) : 0;
+      els.dpBar.style.width = pct + '%';
+      els.dpPercent.textContent = `${current}/${total}`;
+    }
+
+    function updateDownloadProgress(text, current, total) {
+      els.dpLabel.textContent = text;
+      const pct = total > 0 ? Math.round(current / total * 100) : 0;
+      els.dpBar.style.width = pct + '%';
+      els.dpPercent.textContent = `${current}/${total}`;
+    }
+
+    function hideDownloadProgress() {
+      els.dp.classList.remove('show');
+      els.dpLabel.textContent = '';
+      els.dpBar.style.width = '0%';
+      els.dpPercent.textContent = '0%';
+    }
+
+    function cancelDownload() {
+      downloadCancelled = true;
+      hideDownloadProgress();
+    }
+
+    function searchFolderFiles(folderPath) {
+      return fetchViaProxy(`path:"${folderPath}"`, 0, 10000).then(data => {
+        if (data.error) throw new Error(data.error);
+        return data.results || [];
+      });
+    }
+
+    function applySort() {
+      const list = state.filteredResults;
+      const sortFn = {
+        name: (a, b) => a.name.localeCompare(b.name, 'zh-CN'),
+        date: (a, b) => (b.dateModified || 0) - (a.dateModified || 0),
+        size: (a, b) => (b.size || 0) - (a.size || 0),
+        path: (a, b) => (a.fullPath || '').localeCompare(b.fullPath || '', 'zh-CN'),
+      };
+      const fn = sortFn[state.sort] || sortFn.name;
+      list.sort(fn);
+      state.filteredMedia = list.filter(r => IMAGE_PREVIEW_EXTS.has(r.ext) || VIDEO_PLAY_EXTS.has(r.ext));
+    }
+
+    function updateBackButton() {
+      if (!els.backBtn) return;
+      if (state.query) els.backBtn.classList.remove('hidden');
+      else els.backBtn.classList.add('hidden');
+    }
+
+    function goBack() {
+      if (!historyStack.length) {
+        els.input.value = '';
+        updateUrl('');
+        doSearch('', false);
+        updateBackButton();
+        return;
+      }
+      const prev = historyStack.pop();
+      els.input.value = prev;
+      updateUrl(prev);
+      doSearch(prev, false);
+      updateBackButton();
+    }
+
+    function updateFilterButtons() {
+      document.querySelectorAll('.filter-bar .btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === state.filter);
+      });
+    }
+
+    function getExt(name) {
+      const i = name.lastIndexOf('.');
+      return i >= 0 ? name.slice(i + 1).toLowerCase() : '';
+    }
+
+    function formatSize(bytes) {
+      const num = Number(bytes);
+      if (Number.isNaN(num)) return '-';
+      const units = ['B','KB','MB','GB','TB'];
+      let size = num, idx = 0;
+      while (size >= 1024 && idx < units.length - 1) { size /= 1024; idx++; }
+      return `${size.toFixed(idx === 0 ? 0 : 1)} ${units[idx]}`;
+    }
+
+    function formatTime(ts) {
+      if (!ts) return '';
+      try {
+        const filetimeNs = BigInt(ts);
+        const epochDiffMs = 11644473600000n;
+        const ms = Number(filetimeNs / 10000n - epochDiffMs);
+        const d = new Date(ms);
+        if (isNaN(d.getTime())) return '';
+        return d.toLocaleString('zh-CN', { dateStyle: 'short', timeStyle: 'short' });
+      } catch (e) { return ''; }
+    }
+
+    function fileUrl(fullPath) {
+      if (!fullPath) return '';
+      const normalized = fullPath.replace(/\\/g, '/');
+      const encoded = normalized.split('/').map(encodeURIComponent).join('/');
+      return '/' + encoded;
+    }
+
+    function folderUrl(fullPath) {
+      if (!fullPath) return '';
+      const base = location.origin || '';
+      return base + '/#search=' + encodeURIComponent(fullPath);
+    }
+
+    let searchAbort = null;
+    async function doSearch(q, pushHistory = true) {
+      if (searchAbort) searchAbort();
+      let aborted = false;
+      searchAbort = () => { aborted = true; };
+
+      if (pushHistory && state.query && state.query !== q) {
+        historyStack.push(state.query);
+      }
+
+      state.query = q;
+
+      // 检测是否为 path: 搜索（文件夹浏览模式）
+      const pathMatch = q.match(/^path:"(.+)"$/);
+      state.currentFolder = pathMatch ? pathMatch[1] : null;
+
+      state.results = [];
+      state.filteredResults = [];
+      state.filteredMedia = [];
+      state.selected.clear();
+      state.displayCount = 0;
+      updateBatchBar();
+      state.loading = true;
+      state.lastError = null;
+      els.errorBox.innerHTML = '';
+      if (!q) {
+        state.loading = false;
+        searchAbort = null;
+        state.results = [];
+        state.filteredResults = [];
+        state.filteredMedia = [];
+        updateBackButton();
+        render();
+        return;
+      }
+      render();
+      try {
+        const perPage = 500;
+        const maxTotal = 10000;
+        let allResults = [];
+
+        // 只加载第一页就渲染，减少等待时间
+        const data = await fetchViaProxy(q, 0, perPage);
+        if (aborted) return;
+        if (data.error) throw new Error(data.error);
+        const page = data.results || [];
+        allResults.push(...page);
+
+        const seen = new Set();
+        const list = [];
+        for (const r of allResults) {
+          const fullPath = r.path && r.name ? `${r.path}\\${r.name}` : (r.path || r.name || '');
+          if (seen.has(fullPath)) continue;
+          seen.add(fullPath);
+          list.push({
+            type: r.type || 'file',
+            name: r.name,
+            path: r.path,
+            fullPath,
+            size: Number(r.size) || 0,
+            dateModified: r.date_modified,
+            ext: getExt(r.name || ''),
+          });
+        }
+        state.results = list;
+        applyFilter();
+        applySort();
+        state.loading = false;
+        searchAbort = null;
+        updateBackButton();
+        render();
+
+        // 如果还有更多结果，后台继续加载（不阻塞界面）
+        if (page.length >= perPage) {
+          loadMoreResultsInBackground(q, perPage, maxTotal, seen, aborted);
+        }
+      } catch (err) {
+        state.lastError = err.message;
+        state.loading = false;
+        searchAbort = null;
+        updateBackButton();
+        render();
+        els.errorBox.innerHTML = `<div class="error">搜索失败：${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    async function loadMoreResultsInBackground(q, perPage, maxTotal, seen, aborted) {
+      for (let offset = perPage; offset < maxTotal; offset += perPage) {
+        if (aborted || !state.query) return;
+        try {
+          const data = await fetchViaProxy(q, offset, perPage);
+          if (aborted || !state.query) return;
+          if (data.error) break;
+          const page = data.results || [];
+          if (!page.length) break;
+
+          const list = state.results;
+          let added = false;
+          for (const r of page) {
+            const fullPath = r.path && r.name ? `${r.path}\\${r.name}` : (r.path || r.name || '');
+            if (seen.has(fullPath)) continue;
+            seen.add(fullPath);
+            list.push({
+              type: r.type || 'file',
+              name: r.name,
+              path: r.path,
+              fullPath,
+              size: Number(r.size) || 0,
+              dateModified: r.date_modified,
+              ext: getExt(r.name || ''),
+            });
+            added = true;
+          }
+          if (added) {
+            var wasEmpty = state.filteredResults.length === 0;
+            state.results = list;
+            applyFilter();
+            applySort();
+            if (wasEmpty && state.filteredResults.length > 0) {
+              // 从空状态切换到有结果，需要重新渲染
+              render();
+            } else {
+              // 已有结果，只更新统计信息
+              updateStats();
+            }
+          }
+          if (page.length < perPage) break;
+        } catch (e) {
+          break;
+        }
+      }
+    }
+
+    function updateStats() {
+      const count = state.filteredResults.length;
+      const total = state.results.length;
+      els.stats.innerHTML = state.query
+        ? (state.filter === 'all'
+            ? `找到 <span class="count">${count}</span> 个结果`
+            : `找到 <span class="count">${count}</span> 个结果（已筛选，共 <span class="count">${total}</span> 个）`)
+        : '输入关键词开始搜索';
+    }
+
+    function applyFilter() {
+      const map = {
+        all: () => true,
+        image: r => r.type === 'file' && IMAGE_EXTS.has(r.ext),
+        video: r => r.type === 'file' && VIDEO_EXTS.has(r.ext),
+        folder: r => r.type === 'folder',
+        file: r => r.type === 'file',
+      };
+      const fn = map[state.filter] || map.all;
+      state.filteredResults = state.results.filter(fn);
+
+      // 如果处于文件夹浏览模式，过滤掉与当前文件夹同名的结果
+      if (state.currentFolder) {
+        state.filteredResults = state.filteredResults.filter(r =>
+          !(r.type === 'folder' && r.fullPath === state.currentFolder)
+        );
+      }
+    }
+
+    function fetchViaProxy(q, offset = 0, count = 200) {
+      return new Promise((resolve, reject) => {
+        const id = 'search_' + Date.now() + '_' + Math.floor(Math.random() * 1000000);
+        let settled = false;
+
+        function onMessage(e) {
+          if (!e.data || e.data.id !== id) return;
+          if (settled) return;
+          settled = true;
+          cleanup();
+          if (e.data.error) reject(new Error(e.data.error));
+          else resolve(e.data.data || { results: [] });
+        }
+
+        function cleanup() {
+          window.removeEventListener('message', onMessage);
+          if (timeoutId) clearTimeout(timeoutId);
+        }
+
+        window.addEventListener('message', onMessage);
+
+        const tryPost = () => {
+          if (settled) return;
+          if (searchProxyFrame && searchProxyFrame.contentWindow) {
+            searchProxyFrame.contentWindow.postMessage({ id, q, offset, count }, '*');
+          } else {
+            setTimeout(tryPost, 100);
+          }
+        };
+        tryPost();
+
+        const timeoutId = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          reject(new Error('搜索代理响应超时'));
+        }, 20000);
+      });
+    }
+
+    // ========== 分页渲染 ==========
+    function loadMore() {
+      state.displayCount += PAGE_SIZE;
+      renderResults();
+      setTimeout(setupVideoLazyLoad, 50);
+    }
+
+    function render() {
+      if (state.loading) {
+        els.stats.textContent = '搜索中...';
+        els.results.innerHTML = '<div class="loading"><div class="spinner"></div><div>正在搜索...</div></div>';
+        return;
+      }
+
+      const count = state.filteredResults.length;
+      const total = state.results.length;
+      els.stats.innerHTML = state.query
+        ? (state.filter === 'all'
+            ? `找到 <span class="count">${count}</span> 个结果`
+            : `找到 <span class="count">${count}</span> 个结果（已筛选，共 <span class="count">${total}</span> 个）`)
+        : '输入关键词开始搜索';
+
+      if (!state.query) {
+        els.results.innerHTML = '';
+        return;
+      }
+      if (!count) {
+        if (state.currentFolder) {
+          var parent = getParentPath(state.currentFolder);
+          var parentHtml = state.view === 'grid'
+            ? '<div class="grid-view"><div class="card parent-card" onclick="goToParent()" title="返回上级目录">\n' +
+              '          <div class="thumb" style="background:#faf6ed">\n' +
+              '            <span class="icon folder-icon" style="font-size:44px">📂</span>\n' +
+              '          </div>\n' +
+              '          <div class="card-info">\n' +
+              '            <div class="card-title" style="color:var(--primary-dark);font-weight:600">.. 返回上级</div>\n' +
+              '            <div class="card-meta">' + parent + '</div>\n' +
+              '          </div>\n' +
+              '        </div></div>'
+            : '<div class="list-view"><div class="list-item parent-item" onclick="goToParent()" title="返回上级目录">\n' +
+              '          <div class="list-icon"><span class="folder" style="font-size:28px">📂</span></div>\n' +
+              '          <div class="list-body">\n' +
+              '            <div class="list-title" style="color:var(--primary-dark);font-weight:600">.. 返回上级</div>\n' +
+              '            <div class="list-path">' + parent + '</div>\n' +
+              '          </div>\n' +
+              '        </div></div>';
+          els.results.innerHTML = parentHtml + '<div class="empty"><span class="empty-icon">📭</span>文件夹为空</div>';
+        } else {
+          els.results.innerHTML = '<div class="empty"><span class="empty-icon">📭</span>未找到匹配的文件，试试其他关键词或筛选条件</div>';
+        }
+        return;
+      }
+
+      // 初始化显示数量
+      if (state.displayCount <= 0) state.displayCount = count;
+      renderResults();
+      els.results.classList.toggle('multi-select', state.multiSelect);
+      // 延迟启动视频懒加载，等 DOM 渲染完成
+      setTimeout(setupVideoLazyLoad, 50);
+    }
+
+    function renderResults() {
+      const count = state.filteredResults.length;
+      const end = Math.min(state.displayCount, count);
+      const visible = state.filteredResults.slice(0, end);
+
+      els.results.innerHTML = (state.view === 'grid' ? renderGrid(visible) : renderList(visible));
+
+
+      els.results.classList.toggle('multi-select', state.multiSelect);
+    }
+
+
+    let videoObserver = null;
+    function setupVideoLazyLoad() {
+      if (videoObserver) videoObserver.disconnect();
+      videoObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const src = el.dataset.videoSrc;
+            if (!src) return;
+            const video = document.createElement('video');
+            video.src = src;
+            video.preload = 'metadata';
+            video.muted = true;
+            video.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block';
+            video.onerror = () => {
+              el.innerHTML = '';
+              el.style.cssText = 'width:100%;height:100%;background:#1e2837;display:flex;align-items:center;justify-content:center;color:#8899bb;font-size:32px';
+              el.textContent = '▶';
+            };
+            el.innerHTML = '';
+            el.style.cssText = '';
+            el.appendChild(video);
+            videoObserver.unobserve(el);
+          }
+        });
+      }, { rootMargin: '300px' });
+      document.querySelectorAll('.video-thumb-placeholder').forEach(el => {
+        videoObserver.observe(el);
+      });
+    }
+
+    function renderGrid(visibleList) {
+      const html = visibleList.map((r, idx) => {
+        // idx 是 visibleList 中的索引，但我们需要对应到 filteredResults 的全局索引
+        const globalIdx = state.filteredResults.indexOf(r);
+        const isFolder = r.type === 'folder';
+        const isImage = !isFolder && IMAGE_EXTS.has(r.ext);
+        const isVideo = !isFolder && VIDEO_EXTS.has(r.ext);
+        const src = fileUrl(r.fullPath);
+        const icon = isFolder
+          ? `<span class="icon folder-icon">📁</span>`
+          : isImage ? '🖼' : isVideo ? '🎬' : '📄';
+        const click = state.multiSelect
+          ? `toggleItem(${globalIdx}, event)`
+          : (isFolder
+            ? `openFolder(${globalIdx})`
+            : (isImage || isVideo ? `openLightbox(${globalIdx})` : `downloadFile(${globalIdx})`));
+        const thumb = isFolder
+          ? `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#faf6ed">${icon}</div>`
+          : isImage
+            ? `<img src="${escapeHtml(src)}" alt="" loading="lazy" onerror="this.parentElement.innerHTML='<span class=\\'icon\\'>🖼</span>'">`
+            : isVideo
+              ? `<div class="video-thumb-placeholder" data-video-src="${escapeHtml(src)}" style="width:100%;height:100%;background:#1e2837;display:flex;align-items:center;justify-content:center;color:#8899bb;font-size:32px">▶</div>`
+              : `<span class="icon">${icon}</span>`;
+        const badge = isVideo ? `<span class="video-badge">▶ 视频</span>` : '';
+        const extLabel = isFolder ? '文件夹' : (r.ext || 'file');
+        const checked = state.selected.has(globalIdx) ? ' checked' : '';
+        return `
+          <div class="card" oncontextmenu="showContextMenu(event, ${globalIdx})" onclick="${click}">
+            <div class="card-check${checked}" onclick="toggleItem(${globalIdx}, event)"></div>
+            <div class="thumb">${thumb}${badge}
+              <span class="ext">${escapeHtml(extLabel)}</span>
+            </div>
+            <div class="card-info">
+              <div class="card-title" title="${escapeHtml(r.name)}">${escapeHtml(r.name)}</div>
+              <div class="card-meta">${formatSize(r.size)} · ${formatTime(r.dateModified)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 文件夹浏览模式：在顶部添加"返回上级"卡片
+      let parentHtml = '';
+      if (state.currentFolder) {
+        const parent = getParentPath(state.currentFolder);
+        parentHtml = `<div class="card parent-card" onclick="goToParent()" title="返回上级目录">
+          <div class="thumb" style="background:#faf6ed">
+            <span class="icon folder-icon" style="font-size:44px">📂</span>
+          </div>
+          <div class="card-info">
+            <div class="card-title" style="color:var(--primary-dark);font-weight:600">.. 返回上级</div>
+            <div class="card-meta">${parent || '/'}</div>
+          </div>
+        </div>`;
+      }
+      return `<div class="grid-view">${parentHtml}${html}</div>`;
+    }
+
+    function renderList(visibleList) {
+      const html = visibleList.map((r, idx) => {
+        const globalIdx = state.filteredResults.indexOf(r);
+        const isFolder = r.type === 'folder';
+        const isImage = !isFolder && IMAGE_EXTS.has(r.ext);
+        const isVideo = !isFolder && VIDEO_EXTS.has(r.ext);
+        const src = isImage ? fileUrl(r.fullPath) : '';
+        const icon = isFolder
+          ? `<span class="folder">📁</span>`
+          : (isImage
+            ? `<img src="${escapeHtml(src)}" alt="" loading="lazy" onerror="this.parentElement.innerHTML='🖼'">`
+            : isVideo ? '🎬' : '📄');
+        const click = state.multiSelect ? `toggleItem(${globalIdx}, event)` : (isFolder ? `openFolder(${globalIdx})` : `handleListClick(${globalIdx})`);
+        const checked = state.selected.has(globalIdx) ? ' checked' : '';
+        return `
+          <div class="list-item" oncontextmenu="showContextMenu(event, ${globalIdx})" onclick="${click}">
+            <div class="list-check${checked}" onclick="toggleItem(${globalIdx}, event)"></div>
+            <div class="list-icon">${icon}</div>
+            <div class="list-body">
+              <div class="list-title" title="${escapeHtml(r.name)}">${escapeHtml(r.name)}</div>
+              <div class="list-path" title="${escapeHtml(r.fullPath)}">${escapeHtml(r.fullPath)}</div>
+            </div>
+            <div class="list-meta">
+              <span>${formatSize(r.size)}</span>
+              <span>${formatTime(r.dateModified)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 文件夹浏览模式：在顶部添加"返回上级"列表项
+      let parentHtml = '';
+      if (state.currentFolder) {
+        const parent = getParentPath(state.currentFolder);
+        parentHtml = `<div class="list-item parent-item" onclick="goToParent()" title="返回上级目录">
+          <div class="list-icon"><span class="folder" style="font-size:28px">📂</span></div>
+          <div class="list-body">
+            <div class="list-title" style="color:var(--primary-dark);font-weight:600">.. 返回上级</div>
+            <div class="list-path">${parent || '/'}</div>
+          </div>
+        </div>`;
+      }
+      return `<div class="list-view">${parentHtml}${html}</div>`;
+    }
+
+    function openFolder(idx) {
+      const r = state.filteredResults[idx];
+      if (!r || r.type !== 'folder') return;
+      const folderPath = r.fullPath;
+      // 使用 path: 前缀搜索文件夹内的文件
+      const q = `path:"${folderPath}"`;
+      els.input.value = folderPath;
+      updateUrl(q);
+      doSearch(q);
+    }
+
+    function getParentPath(folderPath) {
+      if (!folderPath) return null;
+      const normalized = folderPath.replace(/\\/g, '/');
+      const lastSlash = normalized.lastIndexOf('/');
+      if (lastSlash <= 0) return null;
+      return normalized.substring(0, lastSlash).replace(/\//g, '\\');
+    }
+
+    function goToParent() {
+      if (!state.currentFolder) return;
+      const parent = getParentPath(state.currentFolder);
+      if (!parent) {
+        // 已到根目录，返回首页
+        els.input.value = '';
+        updateUrl('');
+        doSearch('');
+        return;
+      }
+      const q = `path:"${parent}"`;
+      els.input.value = parent;
+      updateUrl(q);
+      doSearch(q);
+    }
+
+    function showInFolder(idx) {
+      const r = state.filteredResults[idx];
+      if (!r || r.type === 'folder') return;
+      // 提取文件所在目录路径
+      const folderPath = r.fullPath.replace(/[\\/][^\\/]*$/, '');
+      if (!folderPath) return;
+      const q = 'path:"' + folderPath + '"';
+      els.input.value = folderPath;
+      updateUrl(q);
+      doSearch(q);
+    }
+
+    function handleListClick(idx) {
+      const r = state.filteredResults[idx];
+      if (r.type === 'folder') {
+        openFolder(idx);
+      } else if (IMAGE_PREVIEW_EXTS.has(r.ext) || VIDEO_PLAY_EXTS.has(r.ext)) {
+        openLightbox(idx);
+      } else {
+        downloadFile(idx);
+      }
+    }
+
+    function openLightbox(idx) {
+      const r = state.filteredResults[idx];
+      if (!r) return;
+      if (r.type === 'folder') return;
+      if (!IMAGE_PREVIEW_EXTS.has(r.ext) && !VIDEO_PLAY_EXTS.has(r.ext)) return;
+
+      state.lightboxIndex = state.filteredMedia.findIndex(x => x.fullPath === r.fullPath);
+      if (state.lightboxIndex < 0) state.lightboxIndex = 0;
+
+      renderLightbox();
+      els.lightbox.classList.add('active');
+    }
+
+    function renderLightbox() {
+      const r = state.filteredMedia[state.lightboxIndex];
+      if (!r) return;
+      const isImage = IMAGE_PREVIEW_EXTS.has(r.ext);
+      const isVideo = VIDEO_PLAY_EXTS.has(r.ext);
+      const src = fileUrl(r.fullPath);
+
+      if (isImage) {
+        els.lightboxContent.innerHTML = `<img src="${escapeHtml(src)}" alt="">`;
+        els.lightboxHint.textContent = '← → 切换 · ESC 关闭';
+      } else if (isVideo) {
+        els.lightboxContent.innerHTML = `<video src="${escapeHtml(src)}" controls autoplay></video>`;
+        els.lightboxHint.textContent = '浏览器无法播放时请下载后用本地播放器打开';
+      }
+      els.lightboxCaption.textContent = `${r.name} · ${formatSize(r.size)} · ${formatTime(r.dateModified)}`;
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        els.lightbox.classList.remove('active');
+        els.lightboxContent.innerHTML = '';
+      }
+    }
+
+    function prevMedia(e) {
+      e.stopPropagation();
+      if (!state.filteredMedia.length) return;
+      state.lightboxIndex = (state.lightboxIndex - 1 + state.filteredMedia.length) % state.filteredMedia.length;
+      renderLightbox();
+    }
+
+    function nextMedia(e) {
+      e.stopPropagation();
+      if (!state.filteredMedia.length) return;
+      state.lightboxIndex = (state.lightboxIndex + 1) % state.filteredMedia.length;
+      renderLightbox();
+    }
+
+    function downloadFile(idx) {
+      const r = state.filteredResults[idx];
+      if (!r || r.type === 'folder') return;
+      const a = document.createElement('a');
+      a.href = fileUrl(r.fullPath);
+      a.download = r.name;
+      a.target = '_blank';
+      a.click();
+    }
+
+    function copyPath(idx) {
+      const r = state.filteredResults[idx];
+      if (!r) return;
+      navigator.clipboard.writeText(r.fullPath).catch(() => {});
+    }
+
+    function openInNewTab(idx) {
+      const r = state.filteredResults[idx];
+      if (!r) return;
+      if (r.type === 'folder') {
+        window.open(folderUrl(r.fullPath), '_blank');
+      } else {
+        window.open(fileUrl(r.fullPath), '_blank');
+      }
+    }
+
+    function showContextMenu(e, idx) {
+      e.preventDefault();
+      e.stopPropagation();
+      const r = state.filteredResults[idx];
+      const isFolder = r.type === 'folder';
+      const items = [];
+      if (isFolder) {
+        items.push(
+          { label: '打开文件夹', action: `openFolder(${idx});hideContextMenu()` },
+          { label: '下载整个文件夹', action: `downloadFolder(${idx});hideContextMenu()` }
+        );
+      } else {
+        if (IMAGE_PREVIEW_EXTS.has(r.ext) || VIDEO_PLAY_EXTS.has(r.ext)) {
+          items.push({ label: '预览', action: `openLightbox(${idx});hideContextMenu()` });
+        }
+        items.push(
+          { label: '在文件夹中显示', action: `showInFolder(${idx});hideContextMenu()` },
+          { label: '下载文件', action: `downloadFile(${idx});hideContextMenu()` }
+        );
+      }
+      items.push(
+        { label: '复制路径', action: `copyPath(${idx});hideContextMenu()` },
+        { label: '新标签页打开', action: `openInNewTab(${idx});hideContextMenu()` }
+      );
+      els.contextMenu.innerHTML = items.map(item =>
+        `<div class="context-menu-item" onclick="${item.action}">${escapeHtml(item.label)}</div>`
+      ).join('');
+      els.contextMenu.style.left = `${e.clientX}px`;
+      els.contextMenu.style.top = `${e.clientY}px`;
+      els.contextMenu.classList.add('active');
+    }
+
+    function hideContextMenu() {
+      els.contextMenu.classList.remove('active');
+    }
+
+    function escapeHtml(str) {
+      if (str == null) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    let searchProxyFrame = null;
+    function ensureSearchProxyFrame() {
+      if (searchProxyFrame) return;
+      searchProxyFrame = document.createElement('iframe');
+      searchProxyFrame.id = 'searchProxyFrame';
+      searchProxyFrame.src = '/search-proxy.html';
+      document.body.appendChild(searchProxyFrame);
+    }
+
+    init();
+    ensureSearchProxyFrame();
+  </script>
+</body>
+</html>

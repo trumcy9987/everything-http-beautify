@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Everything Search Proxy</title>
+</head>
+<body>
+  <script>
+    const pending = new Map();
+
+    async function handleMessage(event) {
+      const { id, q } = event.data || {};
+      if (!id || q === undefined) return;
+
+      // 防止重复请求
+      if (pending.has(id)) return;
+      pending.set(id, true);
+
+      const offset = event.data.offset || 0;
+      const count = event.data.count || 200;
+      // path=1 让 Everything 匹配完整路径（含文件夹及子文件），与客户端 Everything 行为一致
+      const url = `/?search=${encodeURIComponent(q)}&json=1&path_column=1&size_column=1&date_modified_column=1&count=${count}&offset=${offset}&path=1`;
+
+      try {
+        const res = await fetch(url);
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (e) {
+          data = { error: 'JSON parse failed', raw: text.slice(0, 500) };
+        }
+        event.source.postMessage({ id, data }, event.origin);
+      } catch (err) {
+        event.source.postMessage({ id, error: err.message }, event.origin);
+      } finally {
+        pending.delete(id);
+      }
+    }
+
+    // 在 iframes 中页面刚加载时通知父窗口已就绪
+    if (window.parent !== window) {
+      window.parent.postMessage({ ready: true }, '*');
+    }
+
+    window.addEventListener('message', handleMessage);
+  </script>
+</body>
+</html>
