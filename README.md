@@ -20,7 +20,7 @@
 
 ![主界面截图](screenshot.png)
 
-### 视频浏览
+### 搜索结果浏览
 
 ![视频浏览截图](screenshot-video.png)
 
